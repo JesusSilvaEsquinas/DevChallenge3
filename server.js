@@ -13,6 +13,9 @@ const io = new Server(server, {
 });
 
 const PORT = process.env.PORT || 3000;
+console.log(`[INIT] Iniciando servidor...`);
+console.log(`[INIT] Entorno PORT: ${process.env.PORT}`);
+console.log(`[INIT] Puerto final: ${PORT}`);
 
 const BUILD_ID = new Date().toISOString();
 

@@ -49,10 +49,7 @@ app.use('/DevChallenge3', express.static(path.join(__dirname)));
 
 // ... (Rest of the code) ...
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Servidor HTTP y Socket.IO corriendo en puerto interno ${PORT} (0.0.0.0)`);
-  console.log(`Socket.IO Path: ${io.path()}`); // Verify path
-});
+
 
 app.get('/api/rooms/:roomCode', (req, res) => {
   const roomCode = String(req.params.roomCode || '').toUpperCase();
@@ -363,6 +360,6 @@ io.on("connection", (socket) => {
   });
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`Servidor HTTP y Socket.IO corriendo en puerto interno ${PORT}`);
 });

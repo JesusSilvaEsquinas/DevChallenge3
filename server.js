@@ -47,7 +47,10 @@ app.get('/api/debug', (req, res) => {
 app.use(express.static(path.join(__dirname)));
 app.use('/DevChallenge3', express.static(path.join(__dirname)));
 
-// ... (Rest of the code) ...
+// Estado del juego
+const gameRooms = new Map();
+const finishedGames = new Map();
+
 
 
 

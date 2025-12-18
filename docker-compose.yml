@@ -1,0 +1,10 @@
+version: '3'
+services:
+  app:
+    container_name: projecte_gerard
+    build: .
+    ports:
+      - "82:3000"
+    restart: always
+    environment:
+      - PORT=3000

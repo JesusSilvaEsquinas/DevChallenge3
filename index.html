@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Damas Multijugador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+
+<body>
+  <!-- Menú lateral colapsable -->
+  <nav class="sidebar">
+    <div class="sidebar-content">
+      <h3>Menú</h3>
+      <ul>
+        <li><a href="#" id="newGameBtn">Nueva Partida</a></li>
+        <li><a href="#" id="leaveGameBtn">Salir</a></li>
+      </ul>
+      <div class="room-info" id="roomInfo" style="display: none">
+        <p class="room-label">Código de sala:</p>
+        <p class="room-code" id="displayRoomCode"></p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Modal inicial -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h1>Damas</h1>
+      <p class="modal-subtitle">Juego multijugador en tiempo real</p>
+
+      <div class="modal-buttons">
+        <button class="btn btn-primary" id="createGameBtn">
+          <span class="btn-icon">+</span>
+          Comienza una nueva partida
+        </button>
+
+        <div class="divider">
+          <span>o</span>
+        </div>
+
+        <div class="join-section">
+          <input type="text" id="roomCodeInput" placeholder="Introduce el código de sala" maxlength="6" />
+          <button class="btn btn-secondary" id="joinGameBtn">Únete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tablero de juego -->
+  <div class="game-container" id="gameContainer">
+    <div class="game-header">
+      <div class="turn-indicator" id="turnIndicator">
+        <span class="turn-text">Esperando jugador...</span>
+      </div>
+
+      <div class="captures" aria-label="Fichas capturadas">
+        <div class="captures-item" aria-label="Capturas Jugador 1">
+          <span class="captures-label">P1</span>
+          <span class="captures-value" id="capturesP1">0</span>
+        </div>
+        <div class="captures-item" aria-label="Capturas Jugador 2">
+          <span class="captures-label">P2</span>
+          <span class="captures-value" id="capturesP2">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-wrapper">
+      <div class="board" id="board"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="config.js?v=10"></script>
+  <script src="connection.js?v=10"></script>
+  <script src="game.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+[build]
+  command = "npm ci"
+  publish = "."
+
+[[redirects]]
+  from = "/socket.io/*"
+  to = "/socket.io/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-store"
